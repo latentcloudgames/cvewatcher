@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Everything loads from this site only. No CDNs, no inline script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>CVE Watcher</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-title">
+    <h1>CVE Watcher</h1>
+    <p id="fresh" class="fresh" role="status">Loading vulnerability data</p>
+  </div>
+  <ul id="sources" class="sources" aria-label="Data sources"></ul>
+</header>
+
+<div id="notice" class="notice" hidden></div>
+
+<div class="layout">
+  <details id="filters" class="filters">
+    <summary>Watchlist and filters</summary>
+    <section>
+      <h2>Your watchlist</h2>
+      <p class="hint">Vendor or product names you run. Saved in this browser only and never sent anywhere.</p>
+      <form id="watch-form" class="watch-form" autocomplete="off">
+        <label class="sr" for="watch-input">Vendor or product name</label>
+        <input id="watch-input" list="vendor-list" maxlength="60" placeholder="Microsoft, UniFi, FortiOS">
+        <button type="submit">Add</button>
+      </form>
+      <datalist id="vendor-list"></datalist>
+      <ul id="watch-chips" class="chips"></ul>
+      <div class="choice" role="radiogroup" aria-label="Which vendors to show">
+        <label><input type="radio" name="scope" value="watch"> My watchlist</label>
+        <label><input type="radio" name="scope" value="all"> All vendors</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Severity</h2>
+      <label class="stack" for="min-sev">Lowest CVSS score to show</label>
+      <select id="min-sev">
+        <option value="9">Critical, 9.0 and up</option>
+        <option value="7">High, 7.0 and up</option>
+        <option value="4">Medium, 4.0 and up</option>
+        <option value="0">Any score</option>
+      </select>
+      <label class="check"><input type="checkbox" id="unscored"> Include CVEs with no score yet</label>
+      <label class="check"><input type="checkbox" id="keep-exploited"> Always show exploited CVEs, whatever their score</label>
+    </section>
+
+    <section>
+      <h2>Exploitation</h2>
+      <label class="check"><input type="checkbox" id="exploited-only"> Only CVEs exploited in the wild</label>
+    </section>
+
+    <section>
+      <h2>Time</h2>
+      <label class="stack" for="days">Published or changed in the last</label>
+      <select id="days">
+        <option value="1">24 hours</option>
+        <option value="3">3 days</option>
+        <option value="7">7 days</option>
+        <option value="14">14 days</option>
+      </select>
+    </section>
+
+    <button type="button" id="reset" class="quiet">Reset filters</button>
+  </details>
+
+  <main>
+    <div class="bar">
+      <label class="sr" for="q">Search</label>
+      <input id="q" type="search" placeholder="Search CVE ID, product or description">
+      <label class="sort">Sort by
+        <select id="sort">
+          <option value="updated">Latest change</option>
+          <option value="published">Newest published</option>
+          <option value="severity">Highest severity</option>
+          <option value="epss">Most likely to be exploited</option>
+        </select>
+      </label>
+    </div>
+    <p id="count" class="count" role="status"></p>
+    <ol id="list" class="list"></ol>
+    <p id="empty" class="empty" hidden></p>
+    <button type="button" id="more" class="more" hidden>Show 100 more</button>
+  </main>
+</div>
+
+<footer class="foot">
+  <p>Records come from the CVE Program, including CISA Vulnrichment data. Exploitation status comes from the CISA Known Exploited Vulnerabilities catalog. Exploit probability comes from FIRST EPSS (first.org/epss). This page only reports what those sources publish. Confirm with the vendor advisory before acting.</p>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
